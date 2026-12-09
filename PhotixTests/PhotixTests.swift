@@ -10,33 +10,24 @@ import XCTest
 import UIKit
 @testable import Photix
 
+@MainActor
 final class PhotixTests: XCTestCase {
-    
-    override func setUp() {
-        super.setUp()
-        // Put setup code here. This method is called before the invocation of each test method in the class.
-    }
-    
-    override func tearDown() {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
-        super.tearDown()
-    }
-    
+
     // MARK: - Helper Methods
-    
+
     static func waitForCompletion(timeoutSeconds: TimeInterval) -> Bool {
         let timeoutDate = Date().addingTimeInterval(timeoutSeconds)
-        
+
         repeat {
             RunLoop.current.run(mode: .default, before: timeoutDate)
             if timeoutDate.timeIntervalSinceNow < 0.0 {
                 break
             }
         } while true
-        
+
         return true
     }
-    
+
     static func doesActionSheetExist() -> Bool {
         for window in UIApplication.shared.windows {
             let subviews = window.subviews
@@ -49,7 +40,7 @@ final class PhotixTests: XCTestCase {
         }
         return false
     }
-    
+
     static func dismissAlertViews() {
         for window in UIApplication.shared.windows {
             let subviews = window.subviews
@@ -60,9 +51,9 @@ final class PhotixTests: XCTestCase {
             }
         }
     }
-    
+
     // MARK: - Basic Tests
-    
+
     func testAppLaunch() {
         // Test that the app can launch without crashing
         let dependencies = DependencyContainer.shared
@@ -70,7 +61,7 @@ final class PhotixTests: XCTestCase {
         XCTAssertNotNil(dependencies.photoManager)
         XCTAssertNotNil(dependencies.storeManager)
     }
-    
+
     func testPerformanceExample() {
         // This is an example of a performance test case.
         measure {
